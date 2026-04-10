@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-blue: #1A4C81;
+    --scarlet: #EF464B;
+    --keppel: #59C3B4;
+    --sky-blue: #ADE0EE;
+    --teal: #218380;
+    --yellow: #FFDE42;
+    --keppel-lighter: #C1EDE4;
+    --sky-blue-light: #DEF9FF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: #f5f8fb;
+    padding: 24px 20px 40px;
+    color: #1a1a1a;
+  }
+
+  .header {
+    background: var(--navy-blue);
+    color: white;
+    padding: 20px 24px 18px;
+    margin-bottom: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 120px;
+    height: 120px;
+    background: var(--scarlet);
+    opacity: 0.15;
+    transform: rotate(30deg);
+  }
+
+  .header-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--keppel);
+    margin-bottom: 6px;
+  }
+
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .header p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #cce4f5;
+    max-width: 700px;
+  }
+
+  .accent-bar {
+    height: 4px;
+    background: linear-gradient(to right, var(--scarlet), var(--keppel));
+    margin-bottom: 20px;
+  }
+
+  .framework-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .framework-card {
+    flex: 1;
+    border-top: 4px solid var(--scarlet);
+    background: white;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.15s;
+    user-select: none;
+  }
+
+  .framework-card:nth-child(2) { border-top-color: var(--keppel); }
+  .framework-card:nth-child(3) { border-top-color: var(--navy-blue); }
+
+  .framework-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+  }
+
+  .framework-card.open {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.14);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--navy-blue);
+  }
+
+  .card-icon {
+    font-size: 18px;
+    color: var(--navy-blue);
+    opacity: 0.5;
+    transition: transform 0.25s;
+  }
+
+  .framework-card.open .card-icon {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+
+  .card-subtitle {
+    font-size: 11px;
+    color: #777;
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  .card-body {
+    display: none;
+    margin-top: 14px;
+    border-top: 1px solid #e8e8e8;
+    padding-top: 14px;
+  }
+
+  .framework-card.open .card-body {
+    display: block;
+  }
+
+  .plan-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 6px;
+  }
+
+  .plan-table th {
+    background: var(--navy-blue);
+    color: white;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  .plan-table td {
+    padding: 10px 10px;
+    vertical-align: top;
+    border-bottom: 1px solid #e8e8e8;
+    line-height: 1.5;
+    color: #2a2a2a;
+  }
+
+  .plan-table tr:last-child td { border-bottom: none; }
+  .plan-table tr:nth-child(even) td { background: #f7fafc; }
+
+  .priority-label {
+    font-weight: 700;
+    color: var(--navy-blue);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .season-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+
+  .tag-summer { background: var(--yellow); color: #5a4000; }
+  .tag-fall { background: var(--keppel-lighter); color: var(--teal); }
+  .tag-spring { background: #e8f0fb; color: var(--navy-blue); }
+
+  .leap-tag {
+    display: inline-block;
+    background: var(--keppel-lighter);
+    color: var(--teal);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    margin-right: 4px;
+    margin-top: 3px;
+  }
+
+  .checkin-block {
+    margin-bottom: 6px;
+  }
+
+  .checkin-label {
+    font-weight: 700;
+    color: var(--scarlet);
+    font-size: 11px;
+  }
+
+  .pre-work-note {
+    background: var(--yellow);
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--scarlet);
+    font-size: 12px;
+    color: #1a1a1a;
+  }
+
+  .pre-work-note strong { font-weight: 700; }
+
+  .person-role {
+    font-size: 10px;
+    color: #888;
+    display: block;
+    margin-top: 1px;
+  }
+
+  .person-name {
+    font-weight: 700;
+    color: var(--navy-blue);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">COMP3 LOCAL DESIGN PARTNERS · PRE-WORK</div>
+  <h1>Next-Year Journey Planning: Priorities, Plans & People</h1>
+  <p>A strong next-year plan advances the design and strengthens conditions by articulating the Priorities, Plans, and People required for high-quality work. It does this by making the work, roles, and path forward unmistakably clear. A strong journey plan is realistic and feasible — and builds shared belief and commitment.</p>
+</div>
+<div class="accent-bar"></div>
+
+<div class="pre-work-note">
+  <strong>How to use this:</strong> This is a filled-in example of the planning work you'll do at our May Convening. Click each section to explore. Come ready to discuss: What stands out? What questions does this raise for your own planning?
+</div>
+
+<!-- PRIORITIES -->
+<div class="framework-row">
+  <div class="framework-card" onclick="toggle(this)">
+    <div class="card-header">
+      <div>
+        <div class="card-title">📌 Priorities</div>
+        <div class="card-subtitle">The few high-leverage workstreams that will move your design forward</div>
+      </div>
+      <div class="card-icon">▾</div>
+    </div>
+    <div class="card-body">
+      <table class="plan-table">
+        <thead>
+          <tr>
+            <th>Priority</th>
+            <th>Alignment to Student Experiences (Leaps)</th>
+            <th>Alignment to Student Outcomes</th>
+            <th>By the end of the year, success looks like…</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="season-tag tag-summer">Summer</span>
+              <span class="priority-label">Get ready to launch the Maker Space pilot</span>
+              Build what's needed to run and learn from the pilot; introduce the pilot to all staff
+            </td>
+            <td>—</td>
+            <td>—</td>
+            <td>
+              <ul style="padding-left:14px; font-size:12px; line-height:1.8;">
+                <li>Briana has completed 2–3 paid work days and has the materials, tools, and curriculum needed to launch</li>
+                <li>Data collection systems (obs rubric, student survey, focus group protocol) are ready before Day 1</li>
+                <li>All staff have received a clear, brief intro to the pilot — what it is, why it's happening, and what to expect</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="season-tag tag-fall">Fall</span>
+              <span class="priority-label">Pilot a Maker Space at one middle school</span>
+              Proof of concept for the district
+            </td>
+            <td>
+              <span class="leap-tag">Relevance</span><span class="leap-tag">Agency</span>
+              <br>Students engage in hands-on, computing-rich learning that connects to real problems and gives them meaningful choices
+            </td>
+            <td>Students build computer science and computational thinking skills</td>
+            <td>
+              <ul style="padding-left:14px; font-size:12px; line-height:1.8;">
+                <li>Students report learning feels more relevant and agentic</li>
+                <li>At least one teacher has the conviction and deep familiarity with the Maker Space design to serve as a thought partner as the model spreads to other schools</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="season-tag tag-spring">Spring</span>
+              <span class="priority-label">Strengthen and codify the Maker Space design</span>
+              Based on what we learned from the pilot
+            </td>
+            <td>
+              <span class="leap-tag">Relevance</span><span class="leap-tag">Agency</span>
+            </td>
+            <td>Students build computer science and computational thinking skills</td>
+            <td>
+              <ul style="padding-left:14px; font-size:12px; line-height:1.8;">
+                <li>We have a clear, documented design that captures what works — strong enough to serve as inspiration and a resource for other schools in the district moving toward the 2030 vision</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- PLANS + PEOPLE ROW -->
+<div class="framework-row">
+
+  <!-- PLANS -->
+  <div class="framework-card" onclick="toggle(this)">
+    <div class="card-header">
+      <div>
+        <div class="card-title">⚙️ Plans</div>
+        <div class="card-subtitle">How you'll make progress across the year — rounds, milestones, stepbacks</div>
+      </div>
+      <div class="card-icon">▾</div>
+    </div>
+    <div class="card-body">
+      <table class="plan-table">
+        <thead>
+          <tr>
+            <th>Priority</th>
+            <th>What does this priority look like in action?</th>
+            <th>When will we check in to reflect on progress?</th>
+            <th>How will we know it's working?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="season-tag tag-summer">Summer</span>
+              <span class="priority-label">Launch readiness</span>
+            </td>
+            <td>Briana completes 2–3 stipend-funded work days to build materials and learn the curriculum. Data tools are drafted and reviewed. A short all-staff communication is sent before school starts.</td>
+            <td>
+              <div class="checkin-block">
+                <span class="checkin-label">Check-in:</span> One meeting in late summer to confirm all builds are complete and Briana feels ready
+              </div>
+            </td>
+            <td>
+              <ul style="padding-left:14px; font-size:12px; line-height:1.8;">
+                <li>All materials ready before pre-service week</li>
+                <li>Data tools finalized and tested</li>
+                <li>All-staff communication sent</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="season-tag tag-fall">Fall</span>
+              <span class="priority-label">Pilot a Maker Space</span>
+            </td>
+            <td>The Maker Space is running consistently according to the pilot design. Briana is supported and actively refining the experience based on what she's learning. The design team is collecting data and using it to make decisions.</td>
+            <td>
+              <div class="checkin-block">
+                <span class="checkin-label">Check-in 1:</span> Two weeks into the pilot — early read on implementation fidelity and immediate design adjustments
+              </div>
+              <div class="checkin-block">
+                <span class="checkin-label">Check-in 2:</span> End of semester — full reflection on what worked, what didn't, and what the data tells us
+              </div>
+            </td>
+            <td>
+              <ul style="padding-left:14px; font-size:12px; line-height:1.8;">
+                <li>Classroom observation data (using a predetermined obs rubric)</li>
+                <li>Leaps and CS survey data capturing student experience of relevance and agency</li>
+                <li>End-of-unit performance task data showing student CS skill development</li>
+                <li>Focus group data from a representative group of students</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PEOPLE -->
+  <div class="framework-card" onclick="toggle(this)">
+    <div class="card-header">
+      <div>
+        <div class="card-title">👤 People</div>
+        <div class="card-subtitle">Who owns what; how leadership is shared and distributed</div>
+      </div>
+      <div class="card-icon">▾</div>
+    </div>
+    <div class="card-body">
+      <table class="plan-table">
+        <thead>
+          <tr>
+            <th>Priority</th>
+            <th>Who leads this priority?</th>
+            <th>What support will the lead need?</th>
+            <th>Who provides that support?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="season-tag tag-summer">Summer</span>
+              <span class="priority-label">Launch readiness</span>
+            </td>
+            <td>
+              <span class="person-name">Andy</span>
+              <span class="person-role">STEM Director</span>
+            </td>
+            <td>Stipend processing for Briana's work days; access to space and materials for summer build; review of all-staff communication before it goes out</td>
+            <td>
+              <span class="person-name">Sarah</span>
+              <span class="person-role">Director of Operations — stipend & logistics</span>
+              <br><br>
+              <span class="person-name">Christian</span>
+              <span class="person-role">Principal — space access & communication approval</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <span class="season-tag tag-fall">Fall</span>
+              <span class="priority-label">Pilot a Maker Space</span>
+            </td>
+            <td>
+              <span class="person-name">Briana</span>
+              <span class="person-role">Classroom Teacher — day-to-day pilot lead</span>
+            </td>
+            <td>Regular observation and feedback cycles; help troubleshooting design challenges; connection to resources and models from other schools; data collection support</td>
+            <td>
+              <span class="person-name">Andy</span>
+              <span class="person-role">STEM Director — coaching & thought partnership</span>
+              <br><br>
+              <span class="person-name">Christian</span>
+              <span class="person-role">Principal — school-level conditions & coverage</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px; padding:10px 12px; background: var(--sky-blue-light); border-left: 3px solid var(--navy-blue); font-size:12px; color:#1a1a1a; line-height:1.6;">
+        <strong>Key question to bring:</strong> Who in your community needs to be part of building this plan — and what will it take to bring them along? The strongest plans are built with the people who will carry them.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggle(card) {
+    card.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
